@@ -7,10 +7,10 @@ export default function CameraRig() {
 
   useEffect(() => {
     // Camera position
-    camera.position.set(7, 5.5, 7)
+    camera.position.set(2.05, 2.25, 2.5)
 
     // Where the camera looks
-    camera.lookAt(0, 1.5, 0)
+    camera.lookAt(0, 0.8, 0)
 
     camera.updateProjectionMatrix()
   }, [camera])

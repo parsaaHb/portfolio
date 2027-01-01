@@ -1,4 +1,3 @@
-import Baseboards from './components/Baseboards'
 import CameraRig from './components/CameraRig'
 import Ceiling from './components/Ceiling'
 import Floor from './components/Floor'
@@ -10,7 +9,7 @@ export default function Room() {
     <>
       <Floor />
       <Walls />
-      <Baseboards />
+      <Ceiling />
       <Lighting />
       <CameraRig />
     </>

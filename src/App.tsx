@@ -8,15 +8,15 @@ export default function App() {
       style={{
         position: 'fixed',
         inset: 0,
-        background: '#0b0b12',
+        background: '#e5e5e5',
         overflow: 'hidden',
       }}
     >
       <Canvas
         shadows
         camera={{
-          position: [7, 5.5, 7],
-          fov: 35,
+          position: [2.05, 2.25, 2.5],
+          fov: 70,
           near: 0.1,
           far: 100,
         }}
