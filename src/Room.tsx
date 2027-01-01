@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import CameraRig from './components/CameraRig'
 import Ceiling from './components/Ceiling'
 import Floor from './components/Floor'
@@ -8,8 +9,12 @@ export default function Room() {
   return (
     <>
       <Floor />
-      <Walls />
-      <Ceiling />
+      <Suspense fallback={null}>
+        <Walls />
+      </Suspense>
+      <Suspense fallback={null}>
+        <Ceiling />
+      </Suspense>
       <Lighting />
       <CameraRig />
     </>

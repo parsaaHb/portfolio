@@ -6,8 +6,14 @@ export default function Lighting() {
   const scene = useThree((state) => state.scene)
 
   useEffect(() => {
-    const ambient = new THREE.AmbientLight(0xffffff, 0.5)
-    const dir = new THREE.DirectionalLight(0xffffff, 1.2)
+    const ambient = new THREE.AmbientLight(0xffffff, 0.12)
+    const dir = new THREE.DirectionalLight(0xffffff, 0.35)
+    const point = new THREE.PointLight('#FFAA55')
+    point.power = 40
+    point.position.set(-1.6, 1.9, 0)
+    point.decay = 2
+    point.castShadow = true
+    point.shadow.mapSize.set(1024, 1024)
     dir.castShadow = true
     dir.shadow.mapSize.set(2048, 2048)
     dir.shadow.camera.left = -6
@@ -17,10 +23,11 @@ export default function Lighting() {
     dir.shadow.camera.far = 20
     dir.position.set(1, 2.5, 2.5)
     dir.lookAt(new THREE.Vector3(1, 0, 2.5))
-    scene.add(ambient, dir)
+    scene.add(ambient, dir, point)
     return () => {
       scene.remove(ambient)
       scene.remove(dir)
+      scene.remove(point)
     }
   }, [scene])
 

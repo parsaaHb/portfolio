@@ -15,9 +15,9 @@ export default function App() {
       <Canvas
         shadows
         camera={{
-          position: [2.05, 2.25, 2.5],
-          fov: 70,
-          near: 0.1,
+          position: [2.382, 1.567, 2.937],
+          fov: 47,
+          near: 0.05,
           far: 100,
         }}
         style={{ position: 'absolute', inset: 0 }}
